@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resource &amp; Power Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="trail" id="trail"></div><h1>Intelligent System Resource &amp; Power Management Tool</h1></header>
+<nav><button data-tab="overview" class="on">🖥 Overview</button><button data-tab="system">🧾 System</button><button data-tab="storage">💽 Storage</button><button data-tab="apps">🪟 Apps</button><button data-tab="assistant">🤖 AI Assist</button><button data-tab="processes">📁 Processes</button><button data-tab="reports">💾 History &amp; Reports</button></nav>
+<p id="error" class="error" hidden>⚠ Cannot reach the backend. Is the server running?</p>
+<main>
+<section id="overview">
+ <div class="grid four" id="cards"></div>
+ <div class="grid two">
+  <article class="win"><h2>CPU / RAM — last 5 min</h2><div><canvas id="live"></canvas><small>■ <b class="c1">CPU</b> ■ <b class="c2">RAM</b></small></div></article>
+  <article class="win lilac"><h2>CPU cores in 3D</h2><div class="stage"><div id="cores"></div></div></article>
+  <article class="win yellow"><h2>Top processes</h2><div id="top"></div></article>
+  <article class="win orange"><h2>Alerts &amp; advice</h2><div id="alerts"></div></article>
+ </div>
+</section>
+<section id="processes" hidden><article class="win"><h2>Process explorer</h2><div>
+ <input id="search" placeholder="🔍 Search process name">
+ <select id="sort"><option value="cpu">Sort by CPU</option><option value="memory">Sort by memory</option></select>
+ <div class="scroll" id="table"></div></div></article></section>
+<section id="system" hidden><div class="grid four" id="sysCards"></div><div class="grid two"><article class="win"><h2>Device info</h2><div id="device"></div></article><article class="win lilac"><h2>Operating system</h2><div id="osinfo"></div></article></div></section>
+<section id="storage" hidden><div class="grid three" id="drives"></div><article class="win yellow"><h2>Virtual memory (swap / page file)</h2><div id="swap"></div></article></section>
+<section id="apps" hidden><article class="win"><h2>Running apps &amp; background programs</h2><div><div id="appsum"></div><select id="kind"><option value="">All</option><option value="app">Open apps</option><option value="background">Background</option><option value="system">System</option></select><small id="appnote"></small><div class="scroll" id="applist"></div></div></article></section>
+<section id="assistant" hidden><div class="grid two"><article class="win lilac"><h2>System health</h2><div class="drive"><div class="donut" id="score"></div><p id="basis"></p></div></article><div id="tips"></div></div></section>
+<section id="reports" hidden>
+ <article class="win"><h2>History</h2><div><select id="range"><option value="15">15 minutes</option><option value="60" selected>1 hour</option><option value="1440">24 hours</option></select>
+  <a class="btn" id="export">💾 Export CSV</a> <button id="clear">🗑 Delete history</button><canvas id="past"></canvas><small>■ <b class="c1">CPU</b> ■ <b class="c2">RAM</b> ■ <b class="c3">Disk</b>. Readings are snapshots and vary with workload.</small></div></article>
+ <div class="grid two">
+  <article class="win yellow"><h2>Alert rules (%)</h2><form id="rules"><label>CPU <input name="cpu" type="number" min="1" max="100"></label><label>Memory <input name="memory" type="number" min="1" max="100"></label><label>Disk <input name="disk" type="number" min="1" max="100"></label><label>Samples in a row <input name="samples" type="number" min="1" max="30"></label><button>Save rules</button></form></article>
+  <article class="win lilac"><h2>Action audit log</h2><div id="audit" class="scroll"></div></article>
+ </div>
+</section>
+</main>
+<footer id="status">Connecting…</footer>
+<dialog id="dialog" class="win orange"><h2>Confirm priority change</h2><div><p id="what"></p><p>The process will get less CPU time when the system is busy. On Linux/macOS you cannot raise it again without admin rights (restarting the app resets it).</p>
+<select id="level"><option value="low">Low</option><option value="lowest">Lowest</option></select> <button id="yes">Yep, apply</button> <button id="no">Nope</button></div></dialog>
+<script src="app.js"></script></body></html>
