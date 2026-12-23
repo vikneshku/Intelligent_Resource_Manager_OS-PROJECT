@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from fastapi import FastAPI, Query, Response
+from fastapi.responses import JSONResponse
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -36,7 +37,18 @@ async def lifespan(app):
     stop.set()
 
 app = FastAPI(title="Intelligent Resource Manager", lifespan=lifespan)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+DEMO = os.environ.get("IRM_DEMO") == "1"  # public read-only mode for hosting
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["*"] if DEMO else ["127.0.0.1", "localhost", "testserver"])
+
+@app.middleware("http")
+async def read_only(request, call_next):
+    if DEMO and request.method not in ("GET", "HEAD"):
+        return JSONResponse({"detail": "Demo mode is read-only."}, status_code=403)
+    return await call_next(request)
+
+@app.get("/api/mode")
+def mode():
+    return {"demo": DEMO}
 
 class Priority(BaseModel):
     pid: int = Field(gt=0, lt=2**31)

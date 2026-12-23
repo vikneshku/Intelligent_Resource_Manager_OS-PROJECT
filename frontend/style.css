@@ -37,5 +37,6 @@ dialog{padding:0;max-width:440px;color:var(--ink)}dialog::backdrop{background:#1
 .donut b{background:var(--cream);border:2px solid var(--ink);border-radius:50%;width:64px;height:64px;display:grid;place-items:center;font:700 14px Silkscreen,monospace}
 .tip{border:3px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 var(--ink);padding:12px;margin-bottom:16px;background:#fff}.tip h3{margin:0 0 6px}
 .tip.high{background:#ffd3c2}.tip.medium{background:#fff0b3}.tip.low{background:#dff3ff}.tip.good{background:#d4f5d0}.tag{font:12px Silkscreen,monospace;border:2px solid var(--ink);padding:2px 6px;margin-right:6px;background:var(--cream)}
-th{white-space:nowrap}@media(max-width:600px){body{padding:12px}h1{margin-left:0}}
+th{white-space:nowrap}.demo [data-pid],.demo #clear,.demo #rules button{display:none}
+@media(max-width:600px){body{padding:12px}h1{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

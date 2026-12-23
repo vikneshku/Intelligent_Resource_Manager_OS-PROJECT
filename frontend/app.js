@@ -142,5 +142,6 @@ async function loadAssistant() {
 }
 const loaders = { overview: refresh, system: loadSystem, storage: loadStorage, apps: loadApps, assistant: loadAssistant, processes: drawTable, reports };
 $("#kind").onchange = loadApps;
+api("mode").then(r => { if (r.demo) { document.body.classList.add("demo"); $("#demo").hidden = false; } }).catch(() => {});
 refresh();
 setInterval(() => { refresh(); if (["storage", "apps", "assistant"].includes(tab)) loaders[tab](); }, 2000);
